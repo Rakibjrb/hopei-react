@@ -3,6 +3,7 @@ import MainLayout from "./mainlayout/MainLayout";
 import HomePage from "./mainlayout/home/page";
 import ProductsPage from "./mainlayout/products/page";
 import ProductDetailsPage from "./mainlayout/product-details/page";
+import CartPage from "./mainlayout/cart/page";
 import AuthLayout from "./authlayout/AuthLayout";
 import LoginPage from "./authlayout/login/page";
 import SignUpPage from "./authlayout/signup/page";
@@ -17,6 +18,7 @@ export default function MainRoutes() {
         <Route index element={<HomePage />} />
         <Route path="products" element={<ProductsPage />} />
         <Route path="products/:id" element={<ProductDetailsPage />} />
+        <Route path="cart" element={<CartPage />} />
       </Route>
 
       {/* auth layout */}
