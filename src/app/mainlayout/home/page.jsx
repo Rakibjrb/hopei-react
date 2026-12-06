@@ -1,15 +1,12 @@
-import { useDispatch, useSelector } from "react-redux";
-import { decremented, incremented } from "../../../redux/slices/exampleSlice";
+import Container from "@/components/shared/Container";
 
 export default function HomePage() {
-  const dispatch = useDispatch();
-  const state = useSelector((state) => state.value);
-
   return (
-    <div>
-      <button onClick={() => dispatch(decremented())}>-</button>
-      {state}
-      <button onClick={() => dispatch(incremented())}>+</button>
-    </div>
+    <Container className="py-20">
+      <h1 className="text-4xl font-semibold tracking-tight">Hopei</h1>
+      <p className="mt-3 text-muted-foreground">
+        The storefront is being set up. Products are on the way.
+      </p>
+    </Container>
   );
 }
