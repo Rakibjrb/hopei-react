@@ -80,6 +80,11 @@ export default function ManageProductsPage() {
 
   const categoryNames = categories.length ? categories : CATEGORY_NAMES;
 
+  const categoryItems = [
+    { value: "all", label: "All categories" },
+    ...categoryNames.map((name) => ({ value: name, label: titleCase(name) })),
+  ];
+
   const filtered = useMemo(() => {
     let list = [...products];
     const term = query.trim().toLowerCase();
@@ -185,6 +190,7 @@ export default function ManageProductsPage() {
 
         <div className="flex flex-wrap items-center gap-2">
           <Select
+            items={categoryItems}
             value={category}
             onValueChange={(value) => {
               setCategory(value);
@@ -195,16 +201,16 @@ export default function ManageProductsPage() {
               <SelectValue placeholder="Category" />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="all">All categories</SelectItem>
-              {categoryNames.map((name) => (
-                <SelectItem key={name} value={name}>
-                  {titleCase(name)}
+              {categoryItems.map((option) => (
+                <SelectItem key={option.value} value={option.value}>
+                  {option.label}
                 </SelectItem>
               ))}
             </SelectContent>
           </Select>
 
           <Select
+            items={sortOptions}
             value={sort}
             onValueChange={(value) => {
               setSort(value);

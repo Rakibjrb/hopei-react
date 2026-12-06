@@ -1,20 +1,30 @@
+import { lazy } from "react";
 import { Route, Routes } from "react-router-dom";
 import MainLayout from "./mainlayout/MainLayout";
-import HomePage from "./mainlayout/home/page";
-import ProductsPage from "./mainlayout/products/page";
-import ProductDetailsPage from "./mainlayout/product-details/page";
-import CartPage from "./mainlayout/cart/page";
-import CheckoutPage from "./mainlayout/checkout/page";
-import NotFoundPage from "./mainlayout/not-found/page";
 import AuthLayout from "./authlayout/AuthLayout";
-import LoginPage from "./authlayout/login/page";
-import SignUpPage from "./authlayout/signup/page";
-import ForgotPasswordPage from "./authlayout/forgot-password/page";
 import DashboardLayout from "./dashboardlayout/DashboardLayout";
-import DashboardPage from "./dashboardlayout/dashboard/page";
-import ManageProductsPage from "./dashboardlayout/products/page";
-import OrdersPage from "./dashboardlayout/orders/page";
-import ProfilePage from "./dashboardlayout/profile/page";
+
+const HomePage = lazy(() => import("./mainlayout/home/page"));
+const ProductsPage = lazy(() => import("./mainlayout/products/page"));
+const ProductDetailsPage = lazy(
+  () => import("./mainlayout/product-details/page"),
+);
+const CartPage = lazy(() => import("./mainlayout/cart/page"));
+const CheckoutPage = lazy(() => import("./mainlayout/checkout/page"));
+const NotFoundPage = lazy(() => import("./mainlayout/not-found/page"));
+
+const LoginPage = lazy(() => import("./authlayout/login/page"));
+const SignUpPage = lazy(() => import("./authlayout/signup/page"));
+const ForgotPasswordPage = lazy(
+  () => import("./authlayout/forgot-password/page"),
+);
+
+const DashboardPage = lazy(() => import("./dashboardlayout/dashboard/page"));
+const ManageProductsPage = lazy(
+  () => import("./dashboardlayout/products/page"),
+);
+const OrdersPage = lazy(() => import("./dashboardlayout/orders/page"));
+const ProfilePage = lazy(() => import("./dashboardlayout/profile/page"));
 
 export default function MainRoutes() {
   return (

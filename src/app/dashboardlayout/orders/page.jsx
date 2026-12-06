@@ -40,6 +40,10 @@ import {
 } from "@/redux/slices/ordersSlice";
 
 const statusFilters = ["All", ...ORDER_STATUSES];
+const statusItems = statusFilters.map((entry) => ({
+  value: entry,
+  label: entry === "All" ? "All statuses" : entry,
+}));
 
 export default function OrdersPage() {
   usePageTitle("Orders");
@@ -120,14 +124,14 @@ export default function OrdersPage() {
             className="h-9 pl-8"
           />
         </div>
-        <Select value={status} onValueChange={setStatus}>
+        <Select items={statusItems} value={status} onValueChange={setStatus}>
           <SelectTrigger className="w-full sm:w-[190px]">
             <SelectValue placeholder="Status" />
           </SelectTrigger>
           <SelectContent align="end">
-            {statusFilters.map((entry) => (
-              <SelectItem key={entry} value={entry}>
-                {entry === "All" ? "All statuses" : entry}
+            {statusItems.map((entry) => (
+              <SelectItem key={entry.value} value={entry.value}>
+                {entry.label}
               </SelectItem>
             ))}
           </SelectContent>

@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { Link, Outlet } from "react-router-dom";
 import {
   ArrowLeft,
@@ -7,6 +8,7 @@ import {
   Sparkles,
   Truck,
 } from "lucide-react";
+import PageLoader from "@/components/shared/PageLoader";
 import { SITE } from "@/lib/constants";
 
 const benefits = [
@@ -110,7 +112,9 @@ export default function AuthLayout() {
         </div>
 
         <main className="flex flex-1 items-center justify-center px-4 pb-12 sm:px-6">
-          <Outlet />
+          <Suspense fallback={<PageLoader />}>
+            <Outlet />
+          </Suspense>
         </main>
       </div>
     </div>
