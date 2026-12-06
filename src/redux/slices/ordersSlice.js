@@ -20,7 +20,7 @@ const ordersSlice = createSlice({
         action.payload;
 
       state.orders.unshift({
-        id: createOrderId(),
+        id: action.payload.id ?? createOrderId(),
         customer,
         items,
         totals,
