@@ -1,6 +1,7 @@
 import { Route, Routes } from "react-router-dom";
 import MainLayout from "./mainlayout/MainLayout";
 import HomePage from "./mainlayout/home/page";
+import ProductsPage from "./mainlayout/products/page";
 import AuthLayout from "./authlayout/AuthLayout";
 import LoginPage from "./authlayout/login/page";
 import SignUpPage from "./authlayout/signup/page";
@@ -13,6 +14,7 @@ export default function MainRoutes() {
       {/* main layout */}
       <Route path="/" element={<MainLayout />}>
         <Route index element={<HomePage />} />
+        <Route path="products" element={<ProductsPage />} />
       </Route>
 
       {/* auth layout */}
