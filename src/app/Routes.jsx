@@ -9,6 +9,7 @@ import NotFoundPage from "./mainlayout/not-found/page";
 import AuthLayout from "./authlayout/AuthLayout";
 import LoginPage from "./authlayout/login/page";
 import SignUpPage from "./authlayout/signup/page";
+import ForgotPasswordPage from "./authlayout/forgot-password/page";
 import DashboardLayout from "./dashboardlayout/DashboardLayout";
 import DashboardPage from "./dashboardlayout/dashboard/page";
 
@@ -26,9 +27,10 @@ export default function MainRoutes() {
       </Route>
 
       {/* auth layout */}
-      <Route path="/auth" element={<AuthLayout />}>
-        <Route path="login" element={<LoginPage />} />
-        <Route path="signup" element={<SignUpPage />} />
+      <Route element={<AuthLayout />}>
+        <Route path="/login" element={<LoginPage />} />
+        <Route path="/register" element={<SignUpPage />} />
+        <Route path="/forgot-password" element={<ForgotPasswordPage />} />
       </Route>
 
       {/* dashboard layout */}
