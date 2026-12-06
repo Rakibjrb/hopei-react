@@ -1,0 +1,30 @@
+import { Route, Routes } from "react-router-dom";
+import MainLayout from "./mainlayout/MainLayout";
+import HomePage from "./mainlayout/home/page";
+import AuthLayout from "./authlayout/AuthLayout";
+import LoginPage from "./authlayout/login/page";
+import SignUpPage from "./authlayout/signup/page";
+import DashboardLayout from "./dashboardlayout/DashboardLayout";
+import DashboardPage from "./dashboardlayout/dashboard/page";
+
+export default function MainRoutes() {
+  return (
+    <Routes>
+      {/* main layout */}
+      <Route path="/" element={<MainLayout />}>
+        <Route index element={<HomePage />} />
+      </Route>
+
+      {/* auth layout */}
+      <Route path="/auth" element={<AuthLayout />}>
+        <Route path="login" element={<LoginPage />} />
+        <Route path="signup" element={<SignUpPage />} />
+      </Route>
+
+      {/* dashboard layout */}
+      <Route path="/dashboard" element={<DashboardLayout />}>
+        <Route index element={<DashboardPage />} />
+      </Route>
+    </Routes>
+  );
+}
