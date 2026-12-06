@@ -48,4 +48,5 @@ export const STORAGE_KEYS = {
   auth: "hopei.auth",
   profile: "hopei.profile",
   accounts: "hopei.accounts",
+  preferences: "hopei.preferences",
 };

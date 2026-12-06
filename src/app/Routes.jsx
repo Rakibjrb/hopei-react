@@ -12,6 +12,9 @@ import SignUpPage from "./authlayout/signup/page";
 import ForgotPasswordPage from "./authlayout/forgot-password/page";
 import DashboardLayout from "./dashboardlayout/DashboardLayout";
 import DashboardPage from "./dashboardlayout/dashboard/page";
+import ManageProductsPage from "./dashboardlayout/products/page";
+import OrdersPage from "./dashboardlayout/orders/page";
+import ProfilePage from "./dashboardlayout/profile/page";
 
 export default function MainRoutes() {
   return (
@@ -36,6 +39,9 @@ export default function MainRoutes() {
       {/* dashboard layout */}
       <Route path="/dashboard" element={<DashboardLayout />}>
         <Route index element={<DashboardPage />} />
+        <Route path="products" element={<ManageProductsPage />} />
+        <Route path="orders" element={<OrdersPage />} />
+        <Route path="profile" element={<ProfilePage />} />
       </Route>
     </Routes>
   );
