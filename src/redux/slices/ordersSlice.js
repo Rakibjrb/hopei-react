@@ -27,6 +27,7 @@ const ordersSlice = createSlice({
         shippingAddress,
         shippingMethod,
         paymentMethod,
+        estimatedDelivery: action.payload.estimatedDelivery,
         status: "Processing",
         createdAt: new Date().toISOString(),
       });

@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { ArrowRight, Loader2 } from "lucide-react";
@@ -7,7 +7,6 @@ import AuthFormShell from "@/components/shared/AuthFormShell";
 import FormField from "@/components/shared/FormField";
 import PasswordField from "@/components/shared/PasswordField";
 import { Button } from "@/components/ui/button";
-import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { useForm } from "@/hooks/useForm";
 import { usePageTitle } from "@/hooks/usePageTitle";
@@ -17,6 +16,7 @@ import {
   loginUser,
   selectAuthError,
   selectAuthStatus,
+  selectCurrentUser,
 } from "@/redux/slices/authSlice";
 
 function validate(values) {
@@ -43,7 +43,7 @@ export default function LoginPage() {
   const location = useLocation();
   const status = useSelector(selectAuthStatus);
   const authError = useSelector(selectAuthError);
-  const [remember, setRemember] = useState(true);
+  const user = useSelector(selectCurrentUser);
 
   const redirectTo = location.state?.from ?? "/dashboard";
 
@@ -61,6 +61,10 @@ export default function LoginPage() {
   useEffect(() => {
     return () => dispatch(clearAuthError());
   }, [dispatch]);
+
+  useEffect(() => {
+    if (user) navigate(redirectTo, { replace: true });
+  }, [user, navigate, redirectTo]);
 
   function handleDemoFill() {
     setValues({ email: DEMO_ACCOUNT.email, password: DEMO_ACCOUNT.password });
@@ -138,14 +142,7 @@ export default function LoginPage() {
           autoComplete="current-password"
         />
 
-        <div className="flex items-center justify-between gap-3">
-          <label className="flex cursor-pointer items-center gap-2 text-sm text-muted-foreground">
-            <Checkbox
-              checked={remember}
-              onCheckedChange={(checked) => setRemember(Boolean(checked))}
-            />
-            Remember me
-          </label>
+        <div className="flex items-center justify-end">
           <Link
             to="/forgot-password"
             className="text-sm font-medium text-primary underline-offset-4 hover:underline"

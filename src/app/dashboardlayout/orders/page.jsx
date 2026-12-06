@@ -52,7 +52,9 @@ export default function OrdersPage() {
   const orders = useSelector(selectOrders);
   const [query, setQuery] = useState("");
   const [status, setStatus] = useState("All");
-  const [activeOrder, setActiveOrder] = useState(null);
+  const [activeOrderId, setActiveOrderId] = useState(null);
+  const activeOrder =
+    orders.find((order) => order.id === activeOrderId) ?? null;
 
   const filtered = useMemo(() => {
     const term = query.trim().toLowerCase();
@@ -215,7 +217,7 @@ export default function OrdersPage() {
                       variant="ghost"
                       size="icon-sm"
                       aria-label={`View order ${order.id}`}
-                      onClick={() => setActiveOrder(order)}
+                      onClick={() => setActiveOrderId(order.id)}
                     >
                       <Eye />
                     </Button>
@@ -228,9 +230,9 @@ export default function OrdersPage() {
       )}
 
       <Dialog
-        open={Boolean(activeOrder)}
+        open={Boolean(activeOrderId)}
         onOpenChange={(open) => {
-          if (!open) setActiveOrder(null);
+          if (!open) setActiveOrderId(null);
         }}
       >
         <DialogContent className="sm:max-w-lg">

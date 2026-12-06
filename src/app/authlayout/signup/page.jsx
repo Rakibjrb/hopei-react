@@ -16,6 +16,7 @@ import {
   registerUser,
   selectAuthError,
   selectAuthStatus,
+  selectCurrentUser,
 } from "@/redux/slices/authSlice";
 
 function validate(values) {
@@ -54,6 +55,7 @@ export default function SignUpPage() {
   const navigate = useNavigate();
   const status = useSelector(selectAuthStatus);
   const authError = useSelector(selectAuthError);
+  const user = useSelector(selectCurrentUser);
 
   const form = useForm(
     {
@@ -73,6 +75,10 @@ export default function SignUpPage() {
   useEffect(() => {
     return () => dispatch(clearAuthError());
   }, [dispatch]);
+
+  useEffect(() => {
+    if (user) navigate("/dashboard", { replace: true });
+  }, [user, navigate]);
 
   async function handleSubmit(event) {
     event.preventDefault();
