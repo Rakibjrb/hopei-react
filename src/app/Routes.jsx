@@ -5,6 +5,7 @@ import ProductsPage from "./mainlayout/products/page";
 import ProductDetailsPage from "./mainlayout/product-details/page";
 import CartPage from "./mainlayout/cart/page";
 import CheckoutPage from "./mainlayout/checkout/page";
+import NotFoundPage from "./mainlayout/not-found/page";
 import AuthLayout from "./authlayout/AuthLayout";
 import LoginPage from "./authlayout/login/page";
 import SignUpPage from "./authlayout/signup/page";
@@ -21,6 +22,7 @@ export default function MainRoutes() {
         <Route path="products/:id" element={<ProductDetailsPage />} />
         <Route path="cart" element={<CartPage />} />
         <Route path="checkout" element={<CheckoutPage />} />
+        <Route path="*" element={<NotFoundPage />} />
       </Route>
 
       {/* auth layout */}
